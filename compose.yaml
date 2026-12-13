@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: beetlepress-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: beetlepress
+      POSTGRES_PASSWORD: beetlepress
+      POSTGRES_DB: beetlepress
+
+    ports:
+      - '127.0.0.1:5434:5432'
+
+    volumes:
+      - beetlepress_postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U beetlepress -d beetlepress']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  beetlepress_postgres_data:
